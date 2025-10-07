@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta tag para asegurar la correcta visualización y adaptabilidad en todos los dispositivos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta tag para compatibilidad con navegadores más antiguos como Internet Explorer -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <title>JurisConsultor Digital - Puno</title>
+    
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fondo con textura sutil y formal, como pediste */
+            background-color: #0f172a; /* Color de fondo base (slate-900) */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%231e293b' fill-opacity='0.4'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* * Estilo para el efecto "cristal esmerilado" (glassmorphism).
+         * Se incluye el prefijo `-webkit-` para mayor compatibilidad con navegadores antiguos.
+         * Si el navegador no soporta `backdrop-filter` (como en Android 8), se mostrará 
+         * un fondo semitransparente sólido, asegurando la legibilidad.
+        */
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.6); /* Color de respaldo para navegadores antiguos */
+            -webkit-backdrop-filter: blur(20px); /* Para Safari y versiones antiguas de Chrome */
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(51, 65, 85, 0.5); /* slate-700 con transparencia */
+        }
+        
+        /* Ocultar scrollbar pero permitir scroll para un diseño más limpio */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .tab-button.active {
+            color: white;
+            border-bottom-color: #06b6d4; /* cyan-500 */
+        }
+        
+        /* Apariencia personalizada para los selectores, compatible con la mayoría de navegadores */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24' 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1em;
+            padding-right: 2.5rem;
+        }
+
+        .history-filter-button.active {
+            background-color: #0891b2; /* cyan-600 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-slate-200 antialiased">
+
+    <div id="app-container" class="min-h-screen w-full flex flex-col items-center justify-center p-4 transition-all duration-500">
+        
+        <!-- =================================================================== -->
+        <!-- VISTA 1: PANTALLA DE BÚSQUEDA (INICIAL) -->
+        <!-- =================================================================== -->
+        <div id="search-view" class="w-full max-w-5xl mx-auto">
+            <header class="text-center mb-8">
+                <div class="home-link flex items-center justify-center gap-3 mb-2 cursor-pointer group w-max mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m4.27 16.2 1.54 1.53c.1.1.22.2.36.27l1.52.75c.14.07.29.11.44.11h.05c.16 0 .32-.05.46-.14l1.54-.94c.14-.09.28-.19.4-.3l1.54-1.53c.2-.2.38-.42.54-.64l.01-.01.52-1.21a.5.5 0 0 0-.44-.74h-6.21a.5.5 0 0 0-.44.74l.52 1.21.01.01c.16.22.34.44.54.64Z"/></svg>
+                    <h1 class="text-3xl font-bold text-white group-hover:text-slate-200 transition-colors duration-300">JurisConsultor Digital</h1>
+                </div>
+                <p class="text-slate-400">Sistema Judicial Educativo - Puno</p>
+            </header>
+
+            <main>
+                <!-- Formulario de Búsqueda -->
+                <div class="glass-effect rounded-2xl p-6 md:p-8 max-w-3xl mx-auto shadow-2xl shadow-cyan-500/10">
+                    <h2 class="text-xl font-semibold text-center text-white mb-1">Claridad y análisis en cada expediente.</h2>
+                    <p class="text-center text-slate-400 mb-6">Busque por filtros detallados o por código completo.</p>
+                    
+                    <!-- Pestañas de Búsqueda -->
+                    <div class="flex border-b border-slate-700 mb-6">
+                        <button id="tab-filtros" class="tab-button py-2 px-4 text-slate-400 border-b-2 border-transparent hover:text-white transition-colors">Por filtros</button>
+                        <button id="tab-codigo" class="tab-button active py-2 px-4 border-b-2 transition-colors">Por Código de Expediente</button>
+                    </div>
+
+                    <!-- Contenido Pestaña Código -->
+                    <div id="codigo-content">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="expediente" class="block text-sm font-medium text-slate-400 mb-1">N° Expediente (5 dígitos)</label>
+                                <input type="text" id="expediente" value="01528" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                            </div>
+                            <div>
+                                <label for="anio" class="block text-sm font-medium text-slate-400 mb-1">Año (4 dígitos)</label>
+                                <input type="text" id="anio" value="2019" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                            </div>
+                            <div>
+                                <label for="distrito" class="block text-sm font-medium text-slate-400 mb-1">Distrito</label>
+                                <input type="text" id="distrito" value="2101" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                            </div>
+                            <div>
+                                <label for="instancia" class="block text-sm font-medium text-slate-400 mb-1">Instancia</label>
+                                <input type="text" id="instancia" value="JP-CI-02" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                            </div>
+                        </div>
+                         <button id="search-button-codigo" class="mt-8 w-full bg-cyan-500 text-slate-900 font-bold py-3 rounded-lg hover:bg-cyan-400 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-cyan-500" disabled>
+                            Buscar por código
+                        </button>
+                    </div>
+
+                    <!-- Contenido Pestaña Filtros -->
+                    <div id="filtros-content" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="filtro-distrito" class="block text-sm font-medium text-slate-400 mb-1">Distrito judicial*</label>
+                                <select id="filtro-distrito" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                                    <option>PUNO</option>
+                                    <option>JULIACA</option>
+                                    <option>SAN ROMAN</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filtro-instancia" class="block text-sm font-medium text-slate-400 mb-1">Instancia*</label>
+                                <select id="filtro-instancia" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                                    <option>JUZGADO DE PAZ LETRADO</option>
+                                    <option>JUZGADO ESPECIALIZADO</option>
+                                    <option>SALA SUPERIOR</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filtro-especialidad" class="block text-sm font-medium text-slate-400 mb-1">Especialidad*</label>
+                                <select id="filtro-especialidad" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                                    <option>CIVIL</option>
+                                    <option>PENAL</option>
+                                    <option>LABORAL</option>
+                                    <option>FAMILIA</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filtro-anio" class="block text-sm font-medium text-slate-400 mb-1">Año*</label>
+                                <select id="filtro-anio" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                                    <option>2025</option>
+                                    <option>2024</option>
+                                    <option>2023</option>
+                                    <option>2022</option>
+                                    <option>2021</option>
+                                    <option>2020</option>
+                                    <option selected>2019</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label for="filtro-parte" class="block text-sm font-medium text-slate-400 mb-1">Parte (apellido paterno y materno o razón social)</label>
+                            <input type="text" id="filtro-parte" placeholder="Ej: CARPIO GAMERO o PICHINCHA SISTEMAS" class="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        </div>
+                        <button id="search-button-filtros" class="mt-8 w-full bg-cyan-500 text-slate-900 font-bold py-3 rounded-lg hover:bg-cyan-400 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-cyan-500" disabled>
+                            Buscar por filtros
+                        </button>
+                    </div>
+                    
+                    <!-- CAPTCHA Section -->
+                    <div class="mt-6 pt-6 border-t border-slate-700">
+                        <label class="block text-sm font-medium text-slate-400 mb-2 text-center">Por favor, resuelva el CAPTCHA para buscar.</label>
+                        <div class="flex items-center justify-center gap-4">
+                            <div id="captcha-text" class="px-4 py-2 bg-slate-900/70 border border-slate-700 rounded-lg text-2xl select-none text-cyan-400" style="font-family: 'Roboto Mono', monospace; letter-spacing: 0.5em; text-decoration: line-through; text-decoration-color: rgba(100, 116, 139, 0.5);">
+                                <!-- CAPTCHA will be generated here -->
+                            </div>
+                            <button id="captcha-refresh" class="p-2 text-slate-400 hover:text-white transition rounded-full hover:bg-slate-700/50" title="Refrescar CAPTCHA">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                            </button>
+                        </div>
+                        <input type="text" id="captcha-input" placeholder="Ingrese el texto de arriba" class="mt-4 w-full max-w-xs mx-auto block bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-white text-center placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                    </div>
+
+                </div>
+
+                <!-- Tarjetas de Características -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-5xl mx-auto">
+                    <div class="glass-effect rounded-2xl p-6 text-center hover:border-cyan-500 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-8 w-8 text-cyan-400 mb-3"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32-9"/></svg>
+                        <h3 class="font-semibold text-lg text-white">Rápido y claro</h3>
+                        <p class="text-slate-400 text-sm">Búsqueda con respuesta inmediata y datos precisos.</p>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-6 text-center hover:border-cyan-500 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-8 w-8 text-cyan-400 mb-3"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                        <h3 class="font-semibold text-lg text-white">Seguimiento completo</h3>
+                        <p class="text-slate-400 text-sm">Autos, escritos, notificaciones y descargas en PDF.</p>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-6 text-center hover:border-cyan-500 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-8 w-8 text-cyan-400 mb-3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <h3 class="font-semibold text-lg text-white">Simulación académica</h3>
+                        <p class="text-slate-400 text-sm">Datos de ejemplo para tus prácticas y exposiciones.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- VISTA 2: RESULTADOS DE BÚSQUEDA -->
+        <!-- =================================================================== -->
+        <div id="results-view" class="w-full max-w-5xl mx-auto hidden">
+             <header class="text-center mb-8">
+                <div class="home-link flex items-center justify-center gap-3 mb-2 cursor-pointer group w-max mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m4.27 16.2 1.54 1.53c.1.1.22.2.36.27l1.52.75c.14.07.29.11.44.11h.05c.16 0 .32-.05.46-.14l1.54-.94c.14-.09.28-.19.4-.3l1.54-1.53c.2-.2.38-.42.54-.64l.01-.01.52-1.21a.5.5 0 0 0-.44-.74h-6.21a.5.5 0 0 0-.44.74l.52 1.21.01.01c.16.22.34.44.54.64Z"/></svg>
+                    <h1 class="text-3xl font-bold text-white group-hover:text-slate-200 transition-colors duration-300">JurisConsultor Digital</h1>
+                </div>
+                <p class="text-slate-400">Sistema Judicial Educativo - Puno</p>
+            </header>
+            <div class="glass-effect rounded-2xl p-6 md:p-8 shadow-2xl shadow-cyan-500/10 max-w-3xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Resultados de la búsqueda</h2>
+                        <p id="results-count" class="text-slate-400"></p>
+                    </div>
+                    <button id="new-search-button-1" class="text-cyan-400 hover:text-white transition text-sm font-semibold">Nueva búsqueda</button>
+                </div>
+                
+                <div id="results-list">
+                    <!-- Los resultados se insertarán aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- VISTA 3: DETALLE DEL EXPEDIENTE -->
+        <!-- =================================================================== -->
+        <div id="details-view" class="w-full max-w-6xl mx-auto hidden no-scrollbar">
+            <header class="text-center my-8">
+                <div class="home-link flex items-center justify-center gap-3 mb-2 cursor-pointer group w-max mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m4.27 16.2 1.54 1.53c.1.1.22.2.36.27l1.52.75c.14.07.29.11.44.11h.05c.16 0 .32-.05.46-.14l1.54-.94c.14-.09.28-.19.4-.3l1.54-1.53c.2-.2.38-.42.54-.64l.01-.01.52-1.21a.5.5 0 0 0-.44-.74h-6.21a.5.5 0 0 0-.44.74l.52 1.21.01.01c.16.22.34.44.54.64Z"/></svg>
+                    <h1 class="text-3xl font-bold text-white group-hover:text-slate-200 transition-colors duration-300">JurisConsultor Digital</h1>
+                </div>
+                <p class="text-slate-400">Sistema Judicial Educativo - Puno</p>
+            </header>
+            
+            <div class="glass-effect rounded-2xl shadow-2xl shadow-cyan-500/10 flex flex-col max-h-[90vh]">
+                <!-- Header estático (no se mueve) -->
+                <div class="flex-shrink-0 p-4 md:p-8 border-b border-slate-700 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-white">Reporte de Expediente</h2>
+                    <button id="new-search-button-2" class="text-cyan-400 hover:text-white transition text-sm font-semibold flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        Nueva búsqueda
+                    </button>
+                </div>
+                
+                <!-- Contenedor del contenido con scroll -->
+                <div class="overflow-y-auto no-scrollbar p-4 md:p-8">
+                     <div id="expediente-details-content">
+                        <!-- Los detalles del expediente se insertarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Botón Flotante -->
+    <a id="floating-summary-button" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="hidden fixed bottom-8 right-8 bg-cyan-500 text-slate-900 font-bold py-3 px-5 rounded-full hover:bg-cyan-400 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-500/30 flex items-center gap-2 z-20">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Resumen del expediente
+    </a>
+
+
+    <script>
+        // ========================================================================
+        // --- ZONA FÁCIL DE EDITAR ---
+        // Modifica, añade o elimina expedientes en este arreglo.
+        // ========================================================================
+        const expedientesDB = [
+            {
+                id: "01528-2019-0-2101-JP-CI-02",
+                numero: "01528-2019-0-2101-JP-CI-02",
+                organoJurisdiccional: "3º JUZGADO DE PAZ LETRADO - SEDE CENTRAL PUNO",
+                juez: "QUISPE ROCHA EDWIN",
+                distritoJudicial: "PUNO",
+                especialistaLegal: "IBAÑEZ BANDA ARTURO RAIMUNDO",
+                proceso: "UNICO DE EJECUCION",
+                especialidad: "CIVIL",
+                estado: "ARCHIVO DEFINITIVO",
+                fechaInicio: "05/08/2019",
+                fechaConclusion: "—",
+                materia: "OBLIGACION DE DAR SUMA DE DINERO",
+                etapaProcesal: "GENERAL",
+                ubicacion: "POOL ASIST. JUDICIAL",
+                sumilla: "DEMANDA DE OBLIGACION DE DAR SUMA DE DINERO",
+                partes: [
+                    { tipo: "DEMANDADO", tipoPersona: "NATURAL", paterno: "CARPIO", materno: "GAMERO", nombres: "ANA" },
+                    { tipo: "DEMANDANTE", tipoPersona: "JURIDICA", paterno: "PICHINCHA SISTEMAS ACOVI CA", materno: "—", nombres: "—" },
+                ],
+                seguimientos: [
+                    {
+                        tipo: 'Resolución',
+                        titulo: "RESOLUCIÓN N° 09",
+                        fecha: "08/09/2025",
+                        acto: "AUTO",
+                        sumilla: "Resolución que admite la demanda.",
+                        notificaciones: [
+                            { para: "CARPIO GAMERO ANA", fecha: "09/09/2025" },
+                            { para: "PICHINCHA SISTEMAS ACOVI CA", fecha: "09/09/2025" },
+                        ],
+                        verLink: "https://docs.google.com/gview?url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&embedded=true"
+                    },
+                    {
+                        tipo: 'Resolución',
+                        titulo: "RESOLUCIÓN N° 10",
+                        fecha: "15/09/2025",
+                        acto: "NOTIFICACION",
+                        sumilla: "Cédula de notificación al demandado.",
+                        notificaciones: [
+                           { para: "CARPIO GAMERO ANA", fecha: "16/09/2025" },
+                        ],
+                        verLink: "https://docs.google.com/gview?url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&embedded=true"
+                    },
+                    {
+                        tipo: 'Escrito',
+                        acto: "CONTESTACIÓN DE LA DEMANDA",
+                        fecha: "01/07/2025",
+                        tipoNotificacion: "ELECTRÓNICA",
+                        sumilla: "ABSUELVO DEMANDA Y OTRO",
+                        anexos: "—",
+                        verLink: "https://docs.google.com/gview?url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&embedded=true"
+                    },
+                    {
+                        tipo: 'Escrito',
+                        acto: "SUBSANACIÓN DE DEMANDA",
+                        fecha: "12/06/2025",
+                        tipoNotificacion: "ELECTRÓNICA",
+                        sumilla: "SUBSANO DEMANDA DE AMPARO",
+                        anexos: "Copia de DNI.",
+                        verLink: "https://docs.google.com/gview?url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&embedded=true"
+                    }
+                ]
+            }
+            // Puedes añadir más expedientes aquí, copiando la estructura anterior.
+            // { id: "...", numero: "...", ... }
+        ];
+
+        // --- FIN DE LA ZONA FÁCIL DE EDITAR ---
+
+
+        // ========================================================================
+        // LÓGICA DE LA APLICACIÓN
+        // (No es necesario editar abajo de esta línea para cambiar datos)
+        // ========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Variable global para almacenar el expediente actual
+            let currentExpediente = null;
+            let captchaText = '';
+            
+            // Vistas y elementos principales
+            const searchView = document.getElementById('search-view');
+            const resultsView = document.getElementById('results-view');
+            const detailsView = document.getElementById('details-view');
+            const floatingButton = document.getElementById('floating-summary-button');
+            const homeLinks = document.querySelectorAll('.home-link');
+
+            // Botones de búsqueda
+            const searchButtonCodigo = document.getElementById('search-button-codigo');
+            const searchButtonFiltros = document.getElementById('search-button-filtros');
+            const newSearchButtons = [document.getElementById('new-search-button-1'), document.getElementById('new-search-button-2')];
+            
+            // Contenedores de resultados y detalles
+            const resultsListContainer = document.getElementById('results-list');
+            const detailsContentContainer = document.getElementById('expediente-details-content');
+            const resultsCount = document.getElementById('results-count');
+
+            // Lógica de Pestañas
+            const tabFiltros = document.getElementById('tab-filtros');
+            const tabCodigo = document.getElementById('tab-codigo');
+            const contentFiltros = document.getElementById('filtros-content');
+            const contentCodigo = document.getElementById('codigo-content');
+
+            // Elementos del CAPTCHA
+            const captchaTextEl = document.getElementById('captcha-text');
+            const captchaRefreshBtn = document.getElementById('captcha-refresh');
+            const captchaInputEl = document.getElementById('captcha-input');
+            
+            const goToHome = () => {
+                showView(searchView);
+                generateCaptcha(); // Regenerar captcha al volver al inicio
+            };
+
+            const generateCaptcha = () => {
+                const chars = 'ABCDEFGHIJKLMNPQRSTUVWXYZ123456789';
+                let result = '';
+                for (let i = 0; i < 6; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                captchaText = result;
+                captchaTextEl.textContent = captchaText;
+                captchaInputEl.value = '';
+                captchaInputEl.classList.remove('border-green-500', 'border-red-500');
+                searchButtonCodigo.disabled = true;
+                searchButtonFiltros.disabled = true;
+            };
+
+            captchaRefreshBtn.addEventListener('click', generateCaptcha);
+
+            captchaInputEl.addEventListener('input', () => {
+                // Se compara en mayúsculas para no distinguir entre mayúsculas y minúsculas
+                if (captchaInputEl.value.toUpperCase() === captchaText.toUpperCase()) {
+                    searchButtonCodigo.disabled = false;
+                    searchButtonFiltros.disabled = false;
+                    captchaInputEl.classList.remove('border-red-500');
+                    captchaInputEl.classList.add('border-green-500');
+                } else {
+                    searchButtonCodigo.disabled = true;
+                    searchButtonFiltros.disabled = true;
+                    captchaInputEl.classList.remove('border-green-500');
+                    if (captchaInputEl.value.length > 0) {
+                        captchaInputEl.classList.add('border-red-500');
+                    } else {
+                         captchaInputEl.classList.remove('border-red-500');
+                    }
+                }
+            });
+
+
+            // Eventos para volver al inicio desde el logo/título en cualquier vista
+            homeLinks.forEach(link => {
+                link.addEventListener('click', goToHome);
+            });
+
+            // Eventos para los botones de "Nueva Búsqueda"
+            newSearchButtons.forEach(button => {
+                button.addEventListener('click', goToHome);
+            });
+
+
+            tabFiltros.addEventListener('click', () => {
+                tabFiltros.classList.add('active');
+                tabCodigo.classList.remove('active');
+                contentFiltros.classList.remove('hidden');
+                contentCodigo.classList.add('hidden');
+            });
+
+            tabCodigo.addEventListener('click', () => {
+                tabCodigo.classList.add('active');
+                tabFiltros.classList.remove('active');
+                contentCodigo.classList.remove('hidden');
+                contentFiltros.classList.add('hidden');
+            });
+
+
+            // Función para cambiar entre vistas
+            const showView = (viewToShow) => {
+                [searchView, resultsView, detailsView].forEach(view => view.classList.add('hidden'));
+                viewToShow.classList.remove('hidden');
+                
+                if (viewToShow === detailsView) {
+                    floatingButton.classList.remove('hidden');
+                } else {
+                    floatingButton.classList.add('hidden');
+                }
+            };
+
+            // Función para ejecutar la búsqueda real
+            const performSearch = () => {
+                const isCodigoActive = tabCodigo.classList.contains('active');
+                let results = [];
+
+                if (isCodigoActive) {
+                    const expNro = document.getElementById('expediente').value.trim();
+                    const anio = document.getElementById('anio').value.trim();
+                    const distrito = document.getElementById('distrito').value.trim();
+                    const instancia = document.getElementById('instancia').value.trim();
+
+                    if (expNro && anio && distrito && instancia) {
+                        const searchId = `${expNro}-${anio}-0-${distrito}-${instancia}`;
+                        results = expedientesDB.filter(exp => exp.id === searchId);
+                    }
+                } else {
+                    const distrito = document.getElementById('filtro-distrito').value;
+                    const instancia = document.getElementById('filtro-instancia').value;
+                    const especialidad = document.getElementById('filtro-especialidad').value;
+                    const anio = document.getElementById('filtro-anio').value;
+                    const parte = document.getElementById('filtro-parte').value.trim().toLowerCase();
+
+                    results = expedientesDB.filter(exp => {
+                        const matchDistrito = exp.distritoJudicial.toUpperCase() === distrito.toUpperCase();
+                        const matchInstancia = exp.organoJurisdiccional.toUpperCase().includes(instancia.toUpperCase());
+                        const matchEspecialidad = exp.especialidad.toUpperCase() === especialidad.toUpperCase();
+                        const matchAnio = exp.fechaInicio.includes(anio);
+                        
+                        let matchParte = true;
+                        if (parte) {
+                            matchParte = exp.partes.some(p => {
+                                const fullName = `${p.paterno} ${p.materno} ${p.nombres}`.toLowerCase();
+                                const companyName = p.paterno.toLowerCase();
+                                return fullName.includes(parte) || companyName.includes(parte);
+                            });
+                        }
+                        return matchDistrito && matchInstancia && matchEspecialidad && matchAnio && matchParte;
+                    });
+                }
+                
+                renderResults(results);
+                showView(resultsView);
+            };
+
+
+            // Evento para los botones de búsqueda
+            searchButtonCodigo.addEventListener('click', performSearch);
+            searchButtonFiltros.addEventListener('click', performSearch);
+
+            // Función para renderizar los resultados de la búsqueda
+            const renderResults = (results) => {
+                resultsListContainer.innerHTML = ''; 
+
+                if (results.length === 0) {
+                    resultsListContainer.innerHTML = `
+                        <div class="text-center py-8">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto text-slate-500 mb-4">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <path d="m11 8-3 3 3 3 m-3-3h6"></path>
+                            </svg>
+                            <p class="font-semibold text-white">No se encontraron expedientes</p>
+                            <p class="text-slate-400 text-sm">Intente con otros criterios de búsqueda.</p>
+                        </div>
+                    `;
+                    resultsCount.textContent = '0 Expedientes encontrados';
+                } else {
+                    resultsCount.textContent = `${results.length} ${results.length === 1 ? 'Expediente encontrado' : 'Expedientes encontrados'}`;
+                    results.forEach(expediente => {
+                        const demandado = expediente.partes.find(p => p.tipo === 'DEMANDADO')?.paterno || '';
+                        const demandante = expediente.partes.find(p => p.tipo === 'DEMANDANTE')?.paterno || '';
+
+                        const resultCard = `
+                            <div class="glass-effect rounded-lg p-4 flex justify-between items-center transition-all duration-300 hover:border-cyan-500 cursor-pointer" data-id="${expediente.id}">
+                                <div>
+                                    <p class="font-semibold text-cyan-400 text-md">${expediente.numero}</p>
+                                    <p class="text-sm text-slate-300">${expediente.organoJurisdiccional}</p>
+                                    <p class="text-xs text-slate-400 mt-1">DEMANDADO: ${demandado} / DEMANDANTE: ${demandante}</p>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-slate-400"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </div>
+                        `;
+                        resultsListContainer.innerHTML += resultCard;
+                    });
+                    
+                    resultsListContainer.querySelectorAll('.cursor-pointer').forEach(card => {
+                        card.addEventListener('click', (e) => {
+                            const expedienteId = e.currentTarget.dataset.id;
+                            const expedienteData = expedientesDB.find(exp => exp.id === expedienteId);
+                            if (expedienteData) {
+                                currentExpediente = expedienteData; // Guardar el expediente actual
+                                renderDetails(expedienteData);
+                                showView(detailsView);
+                            }
+                        });
+                    });
+                }
+            };
+            
+            // Función para renderizar los detalles del expediente
+            const renderDetails = (exp) => {
+                const detailItem = (label, value) => `
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">${label}</p>
+                        <p class="text-sm text-slate-200">${value || '—'}</p>
+                    </div>
+                `;
+
+                // Renderizar partes procesales
+                const partesHTML = exp.partes.map(parte => `
+                    <tr class="border-b border-slate-800">
+                        <td class="py-2 px-1 text-sm">${parte.tipo}</td>
+                        <td class="py-2 px-1 text-sm">${parte.tipoPersona}</td>
+                        <td class="py-2 px-1 text-sm">${parte.paterno}</td>
+                        <td class="py-2 px-1 text-sm">${parte.materno}</td>
+                        <td class="py-2 px-1 text-sm">${parte.nombres}</td>
+                    </tr>
+                `).join('');
+                
+                // HTML principal con placeholders para el historial
+                detailsContentContainer.innerHTML = `
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 border-b border-slate-800 pb-6 mb-6">
+                        ${detailItem('Expediente N°:', exp.numero)}
+                        ${detailItem('Órgano Jurisdiccional:', exp.organoJurisdiccional)}
+                        ${detailItem('Juez:', exp.juez)}
+                        ${detailItem('Distrito Judicial:', exp.distritoJudicial)}
+                        ${detailItem('Especialista Legal:', exp.especialistaLegal)}
+                        ${detailItem('Proceso:', exp.proceso)}
+                        ${detailItem('Especialidad:', exp.especialidad)}
+                        ${detailItem('Estado:', exp.estado)}
+                        ${detailItem('Fecha de Inicio:', exp.fechaInicio)}
+                        ${detailItem('Fecha Conclusión:', exp.fechaConclusion)}
+                        ${detailItem('Materia(s):', exp.materia)}
+                        ${detailItem('Etapa Procesal:', exp.etapaProcesal)}
+                        ${detailItem('Ubicación:', exp.ubicacion)}
+                        ${detailItem('Sumilla:', exp.sumilla)}
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-4">Partes Procesales</h3>
+                    <div class="overflow-x-auto mb-8">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-slate-700">
+                                    <th class="py-2 px-1 text-xs text-slate-400 font-semibold uppercase">Parte</th>
+                                    <th class="py-2 px-1 text-xs text-slate-400 font-semibold uppercase">Tipo Persona</th>
+                                    <th class="py-2 px-1 text-xs text-slate-400 font-semibold uppercase">Apellido Paterno / Razón Social</th>
+                                    <th class="py-2 px-1 text-xs text-slate-400 font-semibold uppercase">Apellido Materno</th>
+                                    <th class="py-2 px-1 text-xs text-slate-400 font-semibold uppercase">Nombres</th>
+                                </tr>
+                            </thead>
+                            <tbody>${partesHTML}</tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-4">Historial de Expediente</h3>
+                    <div class="flex items-center gap-2 mb-4">
+                        <button id="filter-resoluciones" class="history-filter-button active text-sm font-semibold py-2 px-4 rounded-lg transition bg-slate-700/50 hover:bg-slate-600/50">Resoluciones</button>
+                        <button id="filter-escritos" class="history-filter-button text-sm font-semibold py-2 px-4 rounded-lg transition bg-slate-700/50 hover:bg-slate-600/50">Escritos</button>
+                    </div>
+                    <div id="historial-content"></div>
+                `;
+
+                // Renderizar el historial filtrado (inicialmente Resoluciones)
+                renderHistorial('Resolución');
+                
+                // Añadir listeners a los botones de filtro
+                document.getElementById('filter-resoluciones').addEventListener('click', () => {
+                    renderHistorial('Resolución');
+                    document.getElementById('filter-resoluciones').classList.add('active');
+                    document.getElementById('filter-escritos').classList.remove('active');
+                });
+
+                document.getElementById('filter-escritos').addEventListener('click', () => {
+                    renderHistorial('Escrito');
+                    document.getElementById('filter-escritos').classList.add('active');
+                    document.getElementById('filter-resoluciones').classList.remove('active');
+                });
+            };
+            
+            const renderHistorial = (filter) => {
+                if (!currentExpediente) return;
+
+                const historialContent = document.getElementById('historial-content');
+                const seguimientosFiltrados = currentExpediente.seguimientos.filter(seg => seg.tipo === filter);
+                
+                if (seguimientosFiltrados.length === 0) {
+                    historialContent.innerHTML = `<p class="text-slate-400 text-center py-4">No hay ${filter.toLowerCase()}s para mostrar.</p>`;
+                    return;
+                }
+
+                let seguimientosHTML = '';
+                
+                if (filter === 'Resolución') {
+                    seguimientosHTML = seguimientosFiltrados.map(seg => {
+                        const notificacionesHTML = seg.notificaciones.map(notif => `
+                            <div class="flex justify-between items-center text-sm">
+                                <p class="text-slate-300">${notif.para}</p>
+                                <div class="flex items-center gap-4">
+                                    <p class="text-slate-400">${notif.fecha}</p>
+                                    <a href="${seg.verLink}" target="_blank" class="text-slate-400 hover:text-cyan-400 transition" title="Ver Documento">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        `).join('<hr class="border-slate-700/50 my-2">');
+
+                        return `
+                        <div class="border border-slate-700 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-bold text-white">${seg.titulo}</h4>
+                                <a href="${seg.verLink}" target="_blank" class="text-slate-400 hover:text-cyan-400 transition" title="Ver Documento">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </a>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 mb-3 text-sm">
+                                <div><strong class="text-slate-400 font-normal">FECHA:</strong> ${seg.fecha}</div>
+                                <div><strong class="text-slate-400 font-normal">ACTO:</strong> ${seg.acto}</div>
+                            </div>
+                            <p class="text-sm text-slate-300 mb-4"><strong class="text-slate-400 font-normal">SUMILLA:</strong> ${seg.sumilla}</p>
+                            
+                            <div class="border-t border-slate-700 pt-3">
+                                <p class="font-semibold text-slate-300 mb-2 text-sm">NOTIFICACIONES:</p>
+                                <div class="space-y-2">
+                                    ${notificacionesHTML}
+                                </div>
+                            </div>
+                        </div>
+                        `
+                    }).join('');
+                } else if (filter === 'Escrito') {
+                     seguimientosHTML = seguimientosFiltrados.map(seg => `
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center p-3 bg-slate-800/50 border border-b-0 border-slate-700 rounded-t-lg">
+                                <h4 class="font-bold text-white uppercase text-sm">ACTO: ${seg.acto}</h4>
+                                <a href="${seg.verLink}" target="_blank" class="text-slate-400 hover:text-cyan-400 transition" title="Ver Documento">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </a>
+                            </div>
+                            <div class="border border-slate-700 rounded-b-lg p-4 relative min-h-[180px]">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3 text-sm">
+                                    <div><strong class="text-slate-400 font-normal">FECHA:</strong> ${seg.fecha}</div>
+                                    <div><strong class="text-slate-400 font-normal">TIPO DE NOTIFICACIÓN:</strong> ${seg.tipoNotificacion}</div>
+                                </div>
+                                <div class="mb-3 text-sm">
+                                    <strong class="text-slate-400 font-normal">SUMILLA:</strong> ${seg.sumilla}
+                                </div>
+                                <div class="mb-8 text-sm">
+                                    <strong class="text-slate-400 font-normal">ANEXOS:</strong> ${seg.anexos}
+                                </div>
+
+                                <div class="absolute bottom-4 right-4">
+                                    <a href="${seg.verLink}" target="_blank" class="text-slate-400 hover:text-cyan-400 transition flex flex-col items-center gap-1 text-xs" title="Ver Documento">
+                                        <span class="font-semibold">VER DOCUMENTO</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+
+                historialContent.innerHTML = seguimientosHTML;
+            }
+
+            // Iniciar la aplicación
+            generateCaptcha();
+        });
+    </script>
+</body>
+</html>
